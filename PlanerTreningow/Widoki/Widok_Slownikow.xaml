@@ -1,0 +1,63 @@
+<UserControl x:Class="PlanerTreningow.Widoki.Widok_Slownikow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Kategorie ćwiczeń -->
+        <DockPanel Grid.Column="0">
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Naglowek_Sekcji}" Text="Kategorie ćwiczeń"/>
+
+            <StackPanel DockPanel.Dock="Bottom">
+                <Label Content="Nazwa:"/>
+                <TextBox x:Name="Tekst_Nazwa_Kategorii"/>
+                <Label Content="Opis:"/>
+                <TextBox x:Name="Tekst_Opis_Kategorii"/>
+
+                <UniformGrid Columns="4">
+                    <Button Click="Dodaj_Kategorie" Content="Dodaj" Margin="0,8,3,0"/>
+                    <Button Click="Edytuj_Kategorie" Content="Zapisz" Margin="3,8,3,0"/>
+                    <Button Click="Usun_Kategorie" Content="Usuń" Margin="3,8,3,0"/>
+                    <Button Click="Wyczysc_Kategorie" Content="Wyczyść" Margin="3,8,0,0"/>
+                </UniformGrid>
+            </StackPanel>
+
+            <DataGrid x:Name="Tabela_Kategorii" Margin="0,0,0,8" SelectionChanged="Zmiana_Zaznaczenia_Kategorii">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding Nazwa}" Header="Nazwa" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Opis}" Header="Opis" Width="2*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <!-- Sprzęt -->
+        <DockPanel Grid.Column="2">
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Naglowek_Sekcji}" Text="Sprzęt treningowy"/>
+
+            <StackPanel DockPanel.Dock="Bottom">
+                <Label Content="Nazwa:"/>
+                <TextBox x:Name="Tekst_Nazwa_Sprzetu"/>
+                <Label Content="Opis:"/>
+                <TextBox x:Name="Tekst_Opis_Sprzetu"/>
+
+                <UniformGrid Columns="4">
+                    <Button Click="Dodaj_Sprzet" Content="Dodaj" Margin="0,8,3,0"/>
+                    <Button Click="Edytuj_Sprzet" Content="Zapisz" Margin="3,8,3,0"/>
+                    <Button Click="Usun_Sprzet" Content="Usuń" Margin="3,8,3,0"/>
+                    <Button Click="Wyczysc_Sprzet" Content="Wyczyść" Margin="3,8,0,0"/>
+                </UniformGrid>
+            </StackPanel>
+
+            <DataGrid x:Name="Tabela_Sprzetu" Margin="0,0,0,8" SelectionChanged="Zmiana_Zaznaczenia_Sprzetu">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding Nazwa}" Header="Nazwa" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Opis}" Header="Opis" Width="2*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</UserControl>

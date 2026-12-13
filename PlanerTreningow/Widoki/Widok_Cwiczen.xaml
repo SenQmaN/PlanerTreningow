@@ -1,0 +1,64 @@
+<UserControl x:Class="PlanerTreningow.Widoki.Widok_Cwiczen"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Tabela z ćwiczeniami -->
+        <DockPanel Grid.Column="0" Margin="0,0,10,0">
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Naglowek_Sekcji}" Text="Katalog ćwiczeń"/>
+            <DataGrid x:Name="Tabela_Cwiczen" SelectionChanged="Zmiana_Zaznaczenia_W_Tabeli">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding Nazwa}" Header="Nazwa" Width="2*"/>
+                    <DataGridTextColumn Binding="{Binding Typ_Cwiczenia}" Header="Typ" Width="70"/>
+                    <DataGridTextColumn Binding="{Binding Nazwa_Kategorii}" Header="Kategoria" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Poziom_Trudnosci}" Header="Poziom" Width="55"/>
+                    <DataGridTextColumn Binding="{Binding Lista_Sprzetu}" Header="Sprzęt" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <!-- Formularz -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Naglowek_Sekcji}" Text="Ćwiczenie"/>
+
+                <Label Content="Typ ćwiczenia:"/>
+                <ComboBox x:Name="Lista_Typow_Cwiczen">
+                    <ComboBoxItem Content="Siłowe" IsSelected="True"/>
+                    <ComboBoxItem Content="Cardio"/>
+                </ComboBox>
+
+                <Label Content="Nazwa:"/>
+                <TextBox x:Name="Tekst_Nazwa"/>
+
+                <Label Content="Kategoria:"/>
+                <ComboBox x:Name="Lista_Kategorii" DisplayMemberPath="Nazwa"/>
+
+                <Label Content="Poziom trudności 1–5:"/>
+                <ComboBox x:Name="Lista_Poziomow">
+                    <ComboBoxItem Content="1" IsSelected="True"/>
+                    <ComboBoxItem Content="2"/>
+                    <ComboBoxItem Content="3"/>
+                    <ComboBoxItem Content="4"/>
+                    <ComboBoxItem Content="5"/>
+                </ComboBox>
+
+                <Label Content="Opis:"/>
+                <TextBox x:Name="Tekst_Opis" AcceptsReturn="True" Height="60" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+
+                <Label Content="Potrzebny sprzęt:"/>
+                <ListBox x:Name="Lista_Sprzetu" DisplayMemberPath="Nazwa" Height="110" SelectionMode="Multiple"/>
+
+                <!-- Przyciski -->
+                <Button Click="Dodaj_Cwiczenie" Content="Dodaj nowe" Margin="0,15,0,0"/>
+                <Button Click="Edytuj_Cwiczenie" Content="Zapisz zmiany"/>
+                <Button Click="Usun_Cwiczenie" Content="Usuń zaznaczone"/>
+                <Button Click="Wyczysc_Formularz" Content="Odznacz / wyczyść formularz"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

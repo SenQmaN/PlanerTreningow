@@ -1,0 +1,59 @@
+<Window x:Class="PlanerTreningow.Okna.Okno_Glowne"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:widoki="clr-namespace:PlanerTreningow.Widoki"
+        Language="pl-PL"
+        Title="Planer Treningów" Width="1200" Height="760" MinWidth="950" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel LastChildFill="True">
+        <!-- Górne menu -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Plik">
+                <MenuItem Click="Odswiez_Dane" Header="_Odśwież dane"/>
+                <Separator/>
+                <MenuItem Click="Wyloguj" Header="_Wyloguj"/>
+                <MenuItem Click="Zakoncz_Program" Header="_Zakończ"/>
+            </MenuItem>
+
+            <MenuItem Header="Pomo_c">
+                <MenuItem Click="Pokaz_O_Programie" Header="_O programie"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Stopka -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="Tekst_Zalogowany_Uzytkownik"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="Tekst_Aktualna_Data_I_Godzina"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- Zakładki z poszczególnymi częściami programu -->
+        <TabControl x:Name="Zakladki" Margin="8" SelectionChanged="Zmiana_Zakladki">
+            <TabItem Header="Treningi">
+                <widoki:Widok_Treningow x:Name="Widok_Treningow"/>
+            </TabItem>
+            <TabItem Header="Plany treningowe">
+                <widoki:Widok_Planow x:Name="Widok_Planow"/>
+            </TabItem>
+            <TabItem Header="Ćwiczenia">
+                <widoki:Widok_Cwiczen x:Name="Widok_Cwiczen"/>
+            </TabItem>
+            <TabItem Header="Pomiary ciała">
+                <widoki:Widok_Pomiarow x:Name="Widok_Pomiarow"/>
+            </TabItem>
+            <TabItem Header="Cele">
+                <widoki:Widok_Celow x:Name="Widok_Celow"/>
+            </TabItem>
+            <TabItem Header="Statystyki">
+                <widoki:Widok_Statystyk x:Name="Widok_Statystyk"/>
+            </TabItem>
+            <TabItem Header="Kategorie i sprzęt">
+                <widoki:Widok_Slownikow x:Name="Widok_Slownikow"/>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

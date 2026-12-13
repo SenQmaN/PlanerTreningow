@@ -1,0 +1,116 @@
+<UserControl x:Class="PlanerTreningow.Widoki.Widok_Planow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="1.4*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Plany treningowe -->
+        <DockPanel Grid.Column="0" Grid.Row="0" Margin="0,0,10,0">
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Naglowek_Sekcji}" Text="Moje plany treningowe"/>
+            <DataGrid x:Name="Tabela_Planow" SelectionChanged="Zmiana_Zaznaczenia_Planu">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding Nazwa}" Header="Nazwa" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Status_Planu}" Header="Status" Width="85"/>
+                    <DataGridTextColumn Binding="{Binding Data_Utworzenia, StringFormat=dd.MM.yyyy}" Header="Utworzony" Width="85"/>
+                    <DataGridTextColumn Binding="{Binding Opis}" Header="Opis" Width="2*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <ScrollViewer Grid.Column="1" Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Naglowek_Sekcji}" Text="Plan"/>
+
+                <Label Content="Nazwa planu:"/>
+                <TextBox x:Name="Tekst_Nazwa_Planu"/>
+
+                <Label Content="Opis:"/>
+                <TextBox x:Name="Tekst_Opis_Planu" AcceptsReturn="True" Height="45" TextWrapping="Wrap"/>
+
+                <CheckBox x:Name="Pole_Czy_Aktywny" Content="Plan aktywny" Margin="0,8,0,0"/>
+
+                <UniformGrid Columns="2">
+                    <Button Click="Dodaj_Plan" Content="Dodaj nowy" Margin="0,6,3,0"/>
+                    <Button Click="Edytuj_Plan" Content="Zapisz zmiany" Margin="3,6,0,0"/>
+                    <Button Click="Usun_Plan" Content="Usuń" Margin="0,6,3,0"/>
+                    <Button Click="Wyczysc_Plan" Content="Wyczyść" Margin="3,6,0,0"/>
+                </UniformGrid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Pozycje wybranego planu -->
+        <DockPanel Grid.Column="0" Grid.Row="2" Margin="0,0,10,0">
+            <TextBlock x:Name="Naglowek_Pozycji" DockPanel.Dock="Top" Style="{StaticResource Naglowek_Sekcji}" Text="Ćwiczenia w planie"/>
+            <DataGrid x:Name="Tabela_Pozycji" SelectionChanged="Zmiana_Zaznaczenia_Pozycji">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding Nazwa_Dnia}" Header="Dzień" Width="100"/>
+                    <DataGridTextColumn Binding="{Binding Kolejnosc}" Header="Kolejność" Width="70"/>
+                    <DataGridTextColumn Binding="{Binding Nazwa_Cwiczenia}" Header="Ćwiczenie" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Podsumowanie}" Header="Zadanie" Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <ScrollViewer Grid.Column="1" Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="Panel_Pozycji" IsEnabled="False">
+                <TextBlock Style="{StaticResource Naglowek_Sekcji}" Text="Pozycja planu"/>
+
+                <Label Content="Ćwiczenie:"/>
+                <ComboBox x:Name="Lista_Cwiczen" DisplayMemberPath="Nazwa"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="80"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <Label Content="Dzień tygodnia:"/>
+                        <ComboBox x:Name="Lista_Dni"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <Label Content="Kolejność:"/>
+                        <TextBox x:Name="Tekst_Kolejnosc"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <Label Content="Serie:"/>
+                        <TextBox x:Name="Tekst_Liczba_Serii"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <Label Content="Powtórzenia:"/>
+                        <TextBox x:Name="Tekst_Liczba_Powtorzen"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <Label Content="Czas, min:"/>
+                        <TextBox x:Name="Tekst_Czas_Minuty"/>
+                    </StackPanel>
+                </Grid>
+
+                <UniformGrid Columns="2">
+                    <Button Click="Dodaj_Pozycje" Content="Dodaj do planu" Margin="0,10,3,0"/>
+                    <Button Click="Edytuj_Pozycje" Content="Zapisz zmiany" Margin="3,10,0,0"/>
+                    <Button Click="Usun_Pozycje" Content="Usuń" Margin="0,6,3,0"/>
+                    <Button Click="Wyczysc_Pozycje" Content="Wyczyść" Margin="3,6,0,0"/>
+                </UniformGrid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

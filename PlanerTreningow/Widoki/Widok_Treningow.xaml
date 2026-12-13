@@ -1,0 +1,145 @@
+<UserControl x:Class="PlanerTreningow.Widoki.Widok_Treningow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Treningi -->
+        <DockPanel Grid.Column="0" Grid.Row="0" Margin="0,0,10,0">
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Naglowek_Sekcji}" Text="Dziennik treningów"/>
+            <DataGrid x:Name="Tabela_Treningow" SelectionChanged="Zmiana_Zaznaczenia_Treningu">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding Data_Treningu, StringFormat=dd.MM.yyyy HH:mm}" Header="Data" Width="115"/>
+                    <DataGridTextColumn Binding="{Binding Rodzaj_Treningu}" Header="Plan" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Czas_Trwania_Min}" Header="Minuty" Width="60"/>
+                    <DataGridTextColumn Binding="{Binding Samopoczucie}" Header="Samopoczucie" Width="95"/>
+                    <DataGridTextColumn Binding="{Binding Notatki}" Header="Notatki" Width="2*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <ScrollViewer Grid.Column="1" Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Naglowek_Sekcji}" Text="Trening"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="80"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <Label Content="Data:"/>
+                        <DatePicker x:Name="Data_Treningu"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <Label Content="Godzina:"/>
+                        <TextBox x:Name="Tekst_Godzina"/>
+                    </StackPanel>
+                </Grid>
+
+                <Label Content="Plan:"/>
+                <ComboBox x:Name="Lista_Planow"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <Label Content="Czas, min:"/>
+                        <TextBox x:Name="Tekst_Czas_Trwania"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <Label Content="Samopoczucie:"/>
+                        <ComboBox x:Name="Lista_Samopoczucia">
+                            <ComboBoxItem Content="brak oceny" IsSelected="True"/>
+                            <ComboBoxItem Content="1"/>
+                            <ComboBoxItem Content="2"/>
+                            <ComboBoxItem Content="3"/>
+                            <ComboBoxItem Content="4"/>
+                            <ComboBoxItem Content="5"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <Label Content="Notatki:"/>
+                <TextBox x:Name="Tekst_Notatki" AcceptsReturn="True" Height="40" TextWrapping="Wrap"/>
+
+                <UniformGrid Columns="2">
+                    <Button Click="Dodaj_Trening" Content="Dodaj nowy" Margin="0,6,3,0"/>
+                    <Button Click="Edytuj_Trening" Content="Zapisz zmiany" Margin="3,6,0,0"/>
+                    <Button Click="Usun_Trening" Content="Usuń" Margin="0,6,3,0"/>
+                    <Button Click="Wyczysc_Trening" Content="Wyczyść" Margin="3,6,0,0"/>
+                </UniformGrid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Serie wybranego treningu -->
+        <DockPanel Grid.Column="0" Grid.Row="2" Margin="0,0,10,0">
+            <TextBlock x:Name="Naglowek_Serii" DockPanel.Dock="Top" Style="{StaticResource Naglowek_Sekcji}" Text="Serie"/>
+            <TextBlock x:Name="Tekst_Wynik_Treningu" DockPanel.Dock="Bottom" Margin="0,6,0,0" TextWrapping="Wrap"/>
+            <DataGrid x:Name="Tabela_Serii" SelectionChanged="Zmiana_Zaznaczenia_Serii">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding Nazwa_Cwiczenia}" Header="Ćwiczenie" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Numer_Serii}" Header="Seria" Width="50"/>
+                    <DataGridTextColumn Binding="{Binding Liczba_Powtorzen}" Header="Powtórzenia" Width="85"/>
+                    <DataGridTextColumn Binding="{Binding Ciezar_Kg, StringFormat=0.##}" Header="Ciężar, kg" Width="75"/>
+                    <DataGridTextColumn Binding="{Binding Czas_Sekundy}" Header="Czas, s" Width="65"/>
+                    <DataGridTextColumn Binding="{Binding Podsumowanie}" Header="Wynik" Width="110"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <ScrollViewer Grid.Column="1" Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="Panel_Serii" IsEnabled="False">
+                <TextBlock Style="{StaticResource Naglowek_Sekcji}" Text="Seria"/>
+
+                <Label Content="Ćwiczenie:"/>
+                <ComboBox x:Name="Lista_Cwiczen" DisplayMemberPath="Nazwa" SelectionChanged="Zmiana_Cwiczenia_Serii"/>
+
+                <Label Content="Numer serii:"/>
+                <TextBox x:Name="Tekst_Numer_Serii"/>
+
+                <!-- Pola dla ćwiczenia siłowego -->
+                <Grid x:Name="Panel_Silowe">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <Label Content="Powtórzenia:"/>
+                        <TextBox x:Name="Tekst_Powtorzenia"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <Label Content="Ciężar, kg:"/>
+                        <TextBox x:Name="Tekst_Ciezar"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Pole dla ćwiczenia cardio -->
+                <StackPanel x:Name="Panel_Cardio" Visibility="Collapsed">
+                    <Label Content="Czas, s:"/>
+                    <TextBox x:Name="Tekst_Czas_Sekundy"/>
+                </StackPanel>
+
+                <UniformGrid Columns="2">
+                    <Button Click="Dodaj_Serie" Content="Dodaj serię" Margin="0,10,3,0"/>
+                    <Button Click="Edytuj_Serie" Content="Zapisz zmiany" Margin="3,10,0,0"/>
+                    <Button Click="Usun_Serie" Content="Usuń" Margin="0,6,3,0"/>
+                    <Button Click="Wyczysc_Serie" Content="Wyczyść" Margin="3,6,0,0"/>
+                </UniformGrid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

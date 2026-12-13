@@ -1,0 +1,77 @@
+<Window x:Class="PlanerTreningow.Okna.Okno_Logowania"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Language="pl-PL"
+        Title="Planer Treningów – logowanie" Width="420" Height="560"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="15">
+        <TextBlock DockPanel.Dock="Top" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,12" Text="Planer Treningów"/>
+
+        <TabControl x:Name="Zakladki_Logowania">
+            <!-- Logowanie -->
+            <TabItem Header="Logowanie">
+                <StackPanel Margin="10">
+                    <Label Content="Login:"/>
+                    <TextBox x:Name="Tekst_Login"/>
+
+                    <Label Content="Hasło:"/>
+                    <PasswordBox x:Name="Tekst_Haslo"/>
+
+                    <Button Click="Zaloguj" Content="Zaloguj się" IsDefault="True" Margin="0,15,0,0"/>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Rejestracja -->
+            <TabItem Header="Rejestracja">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        <Label Content="Login:"/>
+                        <TextBox x:Name="Tekst_Nowy_Login"/>
+
+                        <Label Content="Imię:"/>
+                        <TextBox x:Name="Tekst_Imie"/>
+
+                        <Label Content="Nazwisko:"/>
+                        <TextBox x:Name="Tekst_Nazwisko"/>
+
+                        <Label Content="E-mail:"/>
+                        <TextBox x:Name="Tekst_Email"/>
+
+                        <Label Content="Hasło, min. 8 znaków z literami i cyframi:"/>
+                        <PasswordBox x:Name="Tekst_Nowe_Haslo"/>
+
+                        <Label Content="Powtórz hasło:"/>
+                        <PasswordBox x:Name="Tekst_Powtorz_Haslo"/>
+
+                        <Grid Margin="0,4,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <Label Content="Wzrost w cm:"/>
+                                <TextBox x:Name="Tekst_Wzrost"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <Label Content="Płeć:"/>
+                                <ComboBox x:Name="Lista_Plci">
+                                    <ComboBoxItem Content="nie podano" IsSelected="True"/>
+                                    <ComboBoxItem Content="Kobieta" Tag="K"/>
+                                    <ComboBoxItem Content="Mężczyzna" Tag="M"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <Label Content="Data urodzenia:"/>
+                        <DatePicker x:Name="Data_Urodzenia"/>
+
+                        <Button Click="Zarejestruj" Content="Załóż konto" Margin="0,15,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

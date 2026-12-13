@@ -1,0 +1,53 @@
+<UserControl x:Class="PlanerTreningow.Widoki.Widok_Celow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Tabela z celami -->
+        <DockPanel Grid.Column="0" Margin="0,0,10,0">
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Naglowek_Sekcji}" Text="Moje cele"/>
+            <DataGrid x:Name="Tabela_Celow" SelectionChanged="Zmiana_Zaznaczenia_W_Tabeli">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding Opis_Celu}" Header="Cel" Width="2*"/>
+                    <DataGridTextColumn Binding="{Binding Data_Rozpoczecia, StringFormat=dd.MM.yyyy}" Header="Od" Width="85"/>
+                    <DataGridTextColumn Binding="{Binding Termin_Realizacji, StringFormat=dd.MM.yyyy}" Header="Termin" Width="85"/>
+                    <DataGridTextColumn Binding="{Binding Status}" Header="Status" Width="90"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <!-- Formularz -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Naglowek_Sekcji}" Text="Cel"/>
+
+                <Label Content="Typ celu:"/>
+                <ComboBox x:Name="Lista_Typow_Celow" SelectionChanged="Zmiana_Typu_Celu"/>
+
+                <Label Content="Ćwiczenie:"/>
+                <ComboBox x:Name="Lista_Cwiczen" DisplayMemberPath="Nazwa"/>
+
+                <Label x:Name="Etykieta_Wartosci" Content="Wartość docelowa:"/>
+                <TextBox x:Name="Tekst_Wartosc"/>
+
+                <Label Content="Data rozpoczęcia:"/>
+                <DatePicker x:Name="Data_Rozpoczecia"/>
+
+                <Label Content="Termin realizacji:"/>
+                <DatePicker x:Name="Termin_Realizacji"/>
+
+                <Label Content="Status:"/>
+                <ComboBox x:Name="Lista_Statusow"/>
+
+                <Button Click="Dodaj_Cel" Content="Dodaj nowy" Margin="0,15,0,0"/>
+                <Button Click="Edytuj_Cel" Content="Zapisz zmiany"/>
+                <Button Click="Usun_Cel" Content="Usuń zaznaczony"/>
+                <Button Click="Wyczysc_Formularz" Content="Odznacz / wyczyść formularz"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

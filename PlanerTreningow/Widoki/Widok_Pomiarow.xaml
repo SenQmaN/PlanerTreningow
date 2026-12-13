@@ -1,0 +1,56 @@
+<UserControl x:Class="PlanerTreningow.Widoki.Widok_Pomiarow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Tabela z pomiarami -->
+        <DockPanel Grid.Column="0" Margin="0,0,10,0">
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Naglowek_Sekcji}" Text="Pomiary ciała"/>
+            <TextBlock x:Name="Tekst_Podsumowanie" DockPanel.Dock="Bottom" Margin="0,8,0,0" TextWrapping="Wrap"/>
+            <DataGrid x:Name="Tabela_Pomiarow" SelectionChanged="Zmiana_Zaznaczenia_W_Tabeli">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding Data_Pomiaru, StringFormat=dd.MM.yyyy}" Header="Data" Width="90"/>
+                    <DataGridTextColumn Binding="{Binding Waga_Kg, StringFormat=0.##}" Header="Waga, kg" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Obwod_Talii_Cm, StringFormat=0.#}" Header="Talia, cm" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Obwod_Klatki_Cm, StringFormat=0.#}" Header="Klatka, cm" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Obwod_Ramienia_Cm, StringFormat=0.#}" Header="Ramię, cm" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Procent_Tkanki_Tluszczowej, StringFormat=0.#}" Header="Tkanka tłuszczowa, %" Width="1.4*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <!-- Formularz -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Naglowek_Sekcji}" Text="Pomiar"/>
+
+                <Label Content="Data pomiaru:"/>
+                <DatePicker x:Name="Data_Pomiaru"/>
+
+                <Label Content="Waga, kg:"/>
+                <TextBox x:Name="Tekst_Waga"/>
+
+                <Label Content="Obwód talii, cm:"/>
+                <TextBox x:Name="Tekst_Talia"/>
+
+                <Label Content="Obwód klatki, cm:"/>
+                <TextBox x:Name="Tekst_Klatka"/>
+
+                <Label Content="Obwód ramienia, cm:"/>
+                <TextBox x:Name="Tekst_Ramie"/>
+
+                <Label Content="Tkanka tłuszczowa, %:"/>
+                <TextBox x:Name="Tekst_Tkanka"/>
+
+                <Button Click="Dodaj_Pomiar" Content="Dodaj nowy" Margin="0,15,0,0"/>
+                <Button Click="Edytuj_Pomiar" Content="Zapisz zmiany"/>
+                <Button Click="Usun_Pomiar" Content="Usuń zaznaczony"/>
+                <Button Click="Wyczysc_Formularz" Content="Odznacz / wyczyść formularz"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
